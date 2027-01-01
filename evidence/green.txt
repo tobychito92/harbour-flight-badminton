@@ -1,0 +1,17 @@
+✔ starts, serves diagonally, accepts opposed manual motion and integrates while playing (21.190648ms)
+✔ pause freezes flight and player; rematch after first-to-five resets both (71.689945ms)
+✔ late swing from wrong corner cannot teleport shuttle or award stroke (5.878053ms)
+✔ coast experiences velocity-squared drag; gravity acts downward (1.889689ms)
+✔ swept net catches a fast flight but not a legal high crossing (0.470882ms)
+✔ a shuttle landing on the singles line is in; beyond line out (0.36397ms)
+✔ drag-integrated clear, drop and smash land near selected targets (12.318516ms)
+✔ strike reach checks physical proximity and does not hit distant shuttle (0.554219ms)
+✔ score faults and landing are awarded to correct side (0.387296ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.045086

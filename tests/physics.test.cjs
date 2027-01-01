@@ -1,0 +1,7 @@
+const t=require('node:test'),a=require('node:assert/strict'),g=require('../src/physics.js');
+t('coast experiences velocity-squared drag; gravity acts downward',()=>{let s={x:0,y:3,z:3,vx:0,vy:0,vz:-22};g.integrate(s,1/120);a.ok(s.vz>-22&&s.vz<0&&s.vy<0)});
+t('swept net catches a fast flight but not a legal high crossing',()=>{a.equal(g.contact({x:0,y:1,z:.11},{x:0,y:1,z:-.2}), 'net');a.equal(g.contact({x:0,y:2,z:.11},{x:0,y:2,z:-.2}),null)});
+t('a shuttle landing on the singles line is in; beyond line out',()=>{a.equal(g.inCourt(2.59,6.7),true);a.equal(g.inCourt(2.65,6.7),false)});
+t('drag-integrated clear, drop and smash land near selected targets',()=>{for(const [shot,target] of [['clear',-5.15],['drop',-2.1],['smash',-4.2]]){let b={x:0,y:2.35,z:3.55,...g.aim(0,2.35,3.55,.55,target,shot)};let n=0,prev;while(b.y>0&&n++<900){prev={...b};g.integrate(b,1/120);a.notEqual(g.contact(prev,b),'net',shot)}a.ok(Math.abs(b.z-target)<.65,shot+': '+b.z);a.ok(Math.abs(b.x-.55)<.2);}});
+t('strike reach checks physical proximity and does not hit distant shuttle',()=>{const p={x:0,y:1.6,z:2};a.equal(g.racketTouch(p,{x:.05,y:1.6,z:1.7},{x:.05,y:1.6,z:2.25}),true);a.equal(g.racketTouch(p,{x:.6,y:1.6,z:1.7},{x:.6,y:1.6,z:2.25}),false)});
+t('score faults and landing are awarded to correct side',()=>{a.equal(g.winner('net',0,0,-1),1);a.equal(g.winner('floor',0,0,-3),0);a.equal(g.winner('floor',1,0,-3),0);a.equal(g.winner('floor',1,3,4),0)});

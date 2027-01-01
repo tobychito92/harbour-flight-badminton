@@ -1,0 +1,34 @@
+{
+  "desktop": {
+    "before": "0 : 0",
+    "afterServe": "本球拍數 1",
+    "distinct": [
+      "本球拍數 1",
+      "本球拍數 2",
+      "本球拍數 3"
+    ],
+    "returns": 3,
+    "score": "0 : 0",
+    "rendered": {
+      "renderer": "WebKit WebGL",
+      "vertices": "26580"
+    },
+    "errors": []
+  },
+  "compact": {
+    "before": "0 : 0",
+    "afterServe": "本球拍數 1",
+    "distinct": [
+      "本球拍數 1",
+      "本球拍數 2",
+      "本球拍數 3"
+    ],
+    "returns": 3,
+    "score": "0 : 0",
+    "rendered": {
+      "renderer": "WebKit WebGL",
+      "vertices": "26580"
+    },
+    "errors": []
+  }
+}
